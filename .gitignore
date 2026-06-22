@@ -17,8 +17,10 @@ env/
 *~
 .DS_Store
 
-# Streamlit
-.streamlit/
+# Streamlit (but keep config.toml)
+.streamlit/*
+!.streamlit/
+!.streamlit/config.toml
 *.streamlit
 
 # Python

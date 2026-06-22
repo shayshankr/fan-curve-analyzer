@@ -63,12 +63,44 @@ pip install -r requirements.txt
 
 ## Usage
 
+### Local Development
+
 Run the Streamlit application:
 ```bash
 streamlit run app.py
 ```
 
 The application will open in your default web browser at `http://localhost:8501`
+
+### Deployment on Render
+
+#### Option 1: Using Render Dashboard (Recommended)
+
+1. Go to [render.com](https://render.com) and sign in
+2. Click "New +" → "Web Service"
+3. Connect your GitHub repository (shayshankr/fan-curve-analyzer)
+4. Fill in the deployment details:
+   - **Name:** fan-curve-analyzer
+   - **Environment:** Python 3
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `streamlit run app.py --server.port=10000 --server.address=0.0.0.0`
+5. Click "Deploy"
+
+#### Option 2: Using render.yaml (Automatic)
+
+Render will automatically detect and use the `render.yaml` configuration file for deployment.
+
+The app will be available at: `https://fan-curve-analyzer.onrender.com`
+
+#### Option 3: Deploy to Streamlit Cloud
+
+1. Go to [share.streamlit.io](https://share.streamlit.io)
+2. Click "New app"
+3. Connect your GitHub repository
+4. Select `app.py` as the main file
+5. Deploy
+
+**Note:** The free tier on Render will put the app to sleep after 15 minutes of inactivity.
 
 ### How to Use
 
